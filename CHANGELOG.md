@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with versions numbered
+`<major>.<minor>` and a two-digit minor (v1.00, v1.01 ... v1.10) to match the release folder names.
+
+## [Unreleased]
+
+## [1.00] - 2026-12-15
+First release.
+
+### Added
+- Ink and toner levels for network printers, asked by IPP (and SNMP for older printers), as bars in each cartridge's colour.
+- Low-ink warning at a level you choose (10% to 30%), or when the printer says it's low, with Find it online.
+- A guess at how long each cartridge has left, from recent checks.
+- Add printer: network printers Windows knows, Look on my network, or type an address. Several printers; the last levels shown when one can't be reached.
+- Check when Windows starts, opening only when ink is low.
+- Light, Dark or the same as Windows; Help and About.

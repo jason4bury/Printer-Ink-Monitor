@@ -1,0 +1,21 @@
+{
+  "AppName": "Printer Ink Monitor",
+  "EntryScript": "src\\Printer-Ink-Monitor.ps1",
+  "Icon": "assets\\Printer-Ink-Monitor.ico",
+  "Side": "Home",
+  "Description": "PowerShell/WPF tool for seeing how much ink your network printer has left, with a warning when it runs low",
+  "RequireAdmin": false,
+  "Release": {
+    "Files": {
+      "Printer-Ink-Monitor.ps1": "src\\Printer-Ink-Monitor.ps1",
+      "New-PrinterInkMonitorShortcut.ps1": "src\\New-PrinterInkMonitorShortcut.ps1",
+      "Printer Ink Monitor.cmd": "release\\Printer Ink Monitor.cmd",
+      "assets\\Printer-Ink-Monitor.ico": "assets\\Printer-Ink-Monitor.ico",
+      "assets\\Printer-Ink-Monitor.png": "assets\\Printer-Ink-Monitor.png",
+      "README.md": "README.md",
+      "CHANGELOG.md": "CHANGELOG.md",
+      "LICENSE": "LICENSE"
+    },
+    "Shortcut": "New-PrinterInkMonitorShortcut.ps1"
+  }
+}
