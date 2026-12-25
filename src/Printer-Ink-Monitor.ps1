@@ -37,7 +37,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Printer Ink Monitor v<version>".
 $script:AppName     = 'Printer Ink Monitor'
-$script:AppVersion  = '1.00'
+$script:AppVersion  = '1.01'
 $script:Description = 'PowerShell/WPF tool for seeing how much ink your network printer has left, with a warning when it runs low'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Printer-Ink-Monitor'
@@ -772,6 +772,7 @@ The printer needs to be on your network (Wi-Fi or a cable to the router). Printe
 HOW IT ASKS
 Most network printers answer the same standard question that phones and Macs use to print (IPP). Older ones are asked the other usual way (SNMP). Nothing is printed and no settings on the printer are changed.
 If a printer is asleep or switched off it can't answer: the app says so and shows the last levels it had.
+The app asks each time it opens. Check now (or F5) asks your printers again straight away.
 
 THE LEVELS
 Each cartridge has a bar in its own colour and a percentage. Some printers only say "some left" or don't say at all for some cartridges; the app shows that instead of guessing.
