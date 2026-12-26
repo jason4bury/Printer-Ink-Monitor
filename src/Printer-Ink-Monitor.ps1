@@ -37,7 +37,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Printer Ink Monitor v<version>".
 $script:AppName     = 'Printer Ink Monitor'
-$script:AppVersion  = '1.01'
+$script:AppVersion  = '1.02'
 $script:Description = 'PowerShell/WPF tool for seeing how much ink your network printer has left, with a warning when it runs low'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Printer-Ink-Monitor'
@@ -290,7 +290,7 @@ function Test-DarkLook {
         'Dark' { return $true }
         'System' {
             try { return ([int](Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name AppsUseLightTheme -ErrorAction Stop).AppsUseLightTheme -eq 0) }
-            catch { return $false }
+            catch { return $false }  # deliberate: the Windows light/dark setting cannot be read, so the light look
         }
         default { return $false }
     }
@@ -975,9 +975,9 @@ public static class Net {
         var ok = new List<string>();
         for (int i = 0; i < tries.Count; i++) {
             int left = (int)Math.Max(0, (until - DateTime.UtcNow).TotalMilliseconds);
-            try { if (waits[i].AsyncWaitHandle.WaitOne(left) && tries[i].Value.Connected) ok.Add(tries[i].Key); } catch { }
+            try { if (waits[i].AsyncWaitHandle.WaitOne(left) && tries[i].Value.Connected) ok.Add(tries[i].Key); } catch { /* deliberate: a printer that does not answer is left out */ }
         }
-        foreach (var t in tries) { try { t.Value.Close(); } catch { } }
+        foreach (var t in tries) { try { t.Value.Close(); } catch { /* best effort: closing a test connection */ } }
         return ok;
     }
 }
